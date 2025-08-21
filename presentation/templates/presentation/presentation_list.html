@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Presentation</title>
+    <!-- Add Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Enhanced gradient background with animation */
+        body {
+            background: linear-gradient(-45deg, #23a6d5,rgb(35, 213, 171),#2ecc71,#9b59b6,#f39c12,#1abc9c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+            animation: fadeIn 1s ease-in;
+        }
+
+        /* Enhanced header animations */
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #fff 20%, #ffeded 40%, #ffeded 60%, #fff 80%);
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            margin-bottom: 1rem;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Enhanced upload button */
+        .upload-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .upload-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .upload-btn:hover::before {
+            left: 100%;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .upload-btn i {
+            margin-right: 8px;
+        }
+
+        .presentations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Enhanced presentation cards */
+        .presentation-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            animation: slideUp 0.5s ease-out;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .presentation-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .presentation-title {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .presentation-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Enhanced action buttons */
+        .action-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .action-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+            z-index: -1;
+        }
+
+        .action-btn:hover::after {
+            transform: translateX(100%);
+        }
+
+        .start-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .start-btn:hover {
+            background: #45a049;
+        }
+
+        .delete-btn {
+            background: #ff5252;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #ff3939;
+        }
+
+        /* Enhanced empty state */
+        .empty-state {
+            text-align: center;
+            color: white;
+            margin-top: 4rem;
+            animation: fadeIn 1s ease-in;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateY(0); }
+            50% { transform: translateY(-20px) rotateY(180deg); }
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid transparent;
+            border-top: 4px solid #fff;
+            border-right: 4px solid #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite, glow 2s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 40px rgba(255,255,255,0.8); }
+        }
+
+        .animated-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-title span {
+            display: inline-block;
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(50px);
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.2);
+            background: linear-gradient(45deg, #00ff87, #60efff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .animated-title span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, #00ff87, #60efff);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: lineGrow 0.5s ease forwards 1s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lineGrow {
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Individual letter animations */
+        .animated-title span:nth-child(1) { animation-delay: 0.1s; }
+        .animated-title span:nth-child(2) { animation-delay: 0.2s; }
+        .animated-title span:nth-child(3) { animation-delay: 0.3s; }
+        .animated-title span:nth-child(4) { animation-delay: 0.4s; }
+        .animated-title span:nth-child(5) { animation-delay: 0.5s; }
+        .animated-title span:nth-child(6) { animation-delay: 0.6s; }
+        .animated-title span:nth-child(7) { animation-delay: 0.7s; }
+        .animated-title span:nth-child(8) { animation-delay: 0.8s; }
+
+        /* Hover effect */
+        .animated-title:hover span {
+            animation: rubberBand 1s ease;
+        }
+
+        @keyframes rubberBand {
+            0% { transform: scale(1); }
+            30% { transform: scaleX(1.25) scaleY(0.75); }
+            40% { transform: scaleX(0.75) scaleY(1.25); }
+            50% { transform: scaleX(1.15) scaleY(0.85); }
+            65% { transform: scaleX(0.95) scaleY(1.05); }
+            75% { transform: scaleX(1.05) scaleY(0.95); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="animated-title">
+                <span>H</span><span>a</span><span>n</span><span>d</span>
+                <span>G</span><span>e</span><span>s</span><span>t</span><span>u</span><span>r</span><span>e</span>
+                <span> </span>
+                <span>P</span><span>r</span><span>e</span><span>s</span><span>e</span><span>n</span><span>t</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span>
+                <span> </span>
+                <span>C</span><span>o</span><span>n</span><span>t</span><span>r</span><span>o</span><span>l</span>
+            </div>
+            <a href="{% url 'upload_presentation' %}" class="upload-btn">
+                <i class="fas fa-upload"></i>
+                Upload New Presentation
+            </a>
+        </div>
+
+        {% if presentations %}
+        <div class="presentations-grid">
+            {% for presentation in presentations %}
+            <div class="presentation-card">
+                <div class="presentation-title">
+                    <i class="fas fa-file-powerpoint"></i>
+                    {{ presentation.title }}
+                </div>
+                <div class="presentation-actions">
+                    <a href="{% url 'start_presentation' presentation.pk %}" class="action-btn start-btn">
+                        <i class="fas fa-play"></i>
+                        Start
+                    </a>
+                    <form action="{% url 'delete_presentation' presentation.pk %}" method="post" style="flex: 1;">
+                        {% csrf_token %}
+                        <button type="submit" class="action-btn delete-btn">
+                            <i class="fas fa-trash"></i>
+                            Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-file-upload"></i>
+            <h2>No presentations yet</h2>
+            <p>Upload your first presentation to get started!</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Loading animation (hidden by default) -->
+    <div class="loading" style="display: none;">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script>
+        // Show loading animation when starting presentation
+        document.querySelectorAll('.start-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.loading').style.display = 'flex';
+            });
+        });
+
+        // Add animation to cards
+        document.querySelectorAll('.presentation-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Enhanced card animations
+        const cards = document.querySelectorAll('.presentation-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Add loading animation enhancements
+        const loading = document.querySelector('.loading');
+        loading.innerHTML += `
+            <div class="loading-text" style="
+                color: white;
+                margin-top: 20px;
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+                animation: pulse 1.5s ease-in-out infinite;
+            ">Loading...</div>
+        `;
+
+        // Add mouse follow effect
+        const title = document.querySelector('.animated-title');
+        
+        document.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            const x = (clientX - window.innerWidth / 2) * 0.01;
+            const y = (clientY - window.innerHeight / 2) * 0.01;
+            
+            title.style.transform = `perspective(1000px) rotateX(${y}deg) rotateY(${x}deg)`;
+        });
+
+        // Reset transform when mouse leaves
+        document.addEventListener('mouseleave', () => {
+            title.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+    </script>
+</body>
+</html>

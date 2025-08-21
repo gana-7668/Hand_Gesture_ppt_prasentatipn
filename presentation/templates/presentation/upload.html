@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Enhanced animations and effects */
+
+        /* Animated background */
+        body {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #6B8DD6, #8E37D7);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Enhanced container with glass morphism */
+        .upload-container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            animation: containerFloat 1s ease-out;
+        }
+
+        @keyframes containerFloat {
+            0% { 
+                opacity: 0;
+                transform: translateY(30px) rotateX(-10deg);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Animated title */
+        .header h1 {
+            background: linear-gradient(120deg, #667eea, #764ba2, #667eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 3s linear infinite;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .header p {
+            color: #718096;
+        }
+
+        /* Enhanced upload area */
+        .upload-area {
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed #764ba2;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            animation: borderPulse 2s infinite;
+        }
+
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: rgba(118, 75, 162, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: #764ba2;
+            margin-bottom: 1rem;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .upload-area p {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area small {
+            color: #718096;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Enhanced button animations */
+        .submit-btn {
+            background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+            background-size: 200% auto;
+            animation: gradientFlow 3s ease infinite;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255,255,255,.2),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        .submit-btn:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #764ba2;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #667eea;
+            transform: translateX(-3px);
+        }
+
+        .selected-file {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(118, 75, 162, 0.1);
+            border-radius: 10px;
+            display: none;
+        }
+
+        .selected-file i {
+            color: #764ba2;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,.3);
+            border-top: 4px solid #764ba2;
+            border-right: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite, glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102,126,234,.5); }
+            50% { box-shadow: 0 0 40px rgba(102,126,234,.8); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            color: #ff5252;
+            background: rgba(255, 82, 82, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-container">
+        <div class="header">
+            <h1>Upload Presentation</h1>
+            <p>Select your PowerPoint file to begin</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" id="upload-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            
+            <div class="upload-area" id="upload-area">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & Drop your file here</p>
+                <small>or click to browse</small>
+                <small>Supported formats: .ppt, .pptx</small>
+            </div>
+            
+            <div class="error-message" id="error-message">
+                Please select a valid PowerPoint file (.ppt or .pptx)
+            </div>
+
+            <div class="selected-file" id="selected-file">
+                <i class="fas fa-file-powerpoint"></i>
+                <span id="file-name">No file selected</span>
+            </div>
+
+            <!-- Hidden form fields -->
+            <input type="text" name="title" id="title-input" style="display: none;">
+            <input type="file" name="file" id="file-input" class="file-input" accept=".ppt,.pptx">
+            
+            <button type="submit" class="submit-btn" id="submit-btn" disabled>
+                <i class="fas fa-upload"></i>
+                Upload Presentation
+            </button>
+        </form>
+
+        <a href="{% url 'presentation_list' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Presentations
+        </a>
+    </div>
+
+    <div class="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const selectedFile = document.getElementById('selected-file');
+        const fileName = document.getElementById('file-name');
+        const uploadForm = document.getElementById('upload-form');
+        const titleInput = document.getElementById('title-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const errorMessage = document.getElementById('error-message');
+
+        // Handle drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#667eea';
+            uploadArea.style.background = 'rgba(118, 75, 162, 0.05)';
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#764ba2';
+            uploadArea.style.background = 'transparent';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        // Handle click to upload
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            const validTypes = ['.ppt', '.pptx', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'];
+            const fileExtension = file.name.toLowerCase().slice((file.name.lastIndexOf(".") - 1 >>> 0) + 2);
+            
+            if (validTypes.includes('.' + fileExtension) || validTypes.includes(file.type)) {
+                errorMessage.style.display = 'none';
+                updateFileName(file.name);
+                titleInput.value = file.name.replace(/\.[^/.]+$/, ""); // Remove extension
+                submitBtn.disabled = false;
+                fileInput.files = new DataTransfer().files;
+                const newFileList = new DataTransfer();
+                newFileList.items.add(file);
+                fileInput.files = newFileList.files;
+            } else {
+                errorMessage.style.display = 'block';
+                selectedFile.style.display = 'none';
+                submitBtn.disabled = true;
+            }
+        }
+
+        function updateFileName(name) {
+            fileName.textContent = name;
+            selectedFile.style.display = 'block';
+        }
+
+        // Show loading on form submit
+        uploadForm.addEventListener('submit', (e) => {
+            if (fileInput.files.length === 0) {
+                e.preventDefault();
+                errorMessage.style.display = 'block';
+                return;
+            }
+            document.querySelector('.loading').style.display = 'flex';
+        });
+
+        // Add 3D hover effect to upload container
+        const container = document.querySelector('.upload-container');
+        
+        container.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = container.getBoundingClientRect();
+            const x = (e.clientX - left) / width - 0.5;
+            const y = (e.clientY - top) / height - 0.5;
+            
+            container.style.transform = `
+                perspective(1000px)
+                rotateX(${y * 5}deg)
+                rotateY(${x * 5}deg)
+                translateZ(10px)
+            `;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            container.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+
+        // Add ripple effect to submit button
+        submitBtn.addEventListener('click', function(e) {
+            let ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            this.appendChild(ripple);
+
+            let rect = this.getBoundingClientRect();
+            let x = e.clientX - rect.left;
+            let y = e.clientY - rect.top;
+
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Enhance file drop animation
+        uploadArea.addEventListener('dragenter', (e) => {
+            e.preventDefault();
+            uploadArea.style.transform = 'scale(1.02)';
+            uploadArea.style.borderWidth = '3px';
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.style.transform = 'scale(1)';
+            uploadArea.style.borderWidth = '2px';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background:rgb(250, 189, 219);  /* Single solid color background */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .presentation-container {
+            background:rgb(247, 219, 219);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            box-shadow: 0 8px 32px rgba(74, 144, 226, 0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .presentation-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #0093E9, #80D0C7, #23a6d5, #0093E9);
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+            background-size: 200% 200%;
+            filter: blur(10px);
+            border-radius: 22px;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            color: #4a90e2;  /* Match the main color */
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(120deg, #2c3e50, #3498db);  /* Match the title gradient */
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: lineGrow 0.8s ease-out forwards 1s;
+        }
+
+        .header p {
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+
+        .gesture-info {
+            background: rgba(74, 144, 226, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .gesture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            perspective: 1000px;
+        }
+
+        .gesture-item {
+            background: #ffffff;
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(74, 144, 226, 0.1);
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            animation: fadeInScale 0.5s ease-out forwards, float 6s ease-in-out infinite;
+            opacity: 0;
+            animation-delay: calc(var(--delay) * 0.2s);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateX(0) rotateY(0); }
+            50% { transform: translateY(-10px) rotateX(5deg) rotateY(5deg); }
+        }
+
+        .gesture-item:hover {
+            transform: translateY(-5px) rotateX(5deg);
+            box-shadow: 0 15px 35px rgba(0, 147, 233, 0.2);
+        }
+
+        .gesture-item i {
+            color: #4a90e2;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        .gesture-item h3 {
+            color: #2d3748;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gesture-item p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .start-btn {
+            background: #4a90e2;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: bounceIn 1s ease-out, pulse 2s infinite;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        .start-btn:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4a90e2;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #357abd;
+            transform: translateX(-3px);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes lineGrow {
+            to { transform: scaleX(1); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            70% { transform: scale(0.9); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4a90e2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite, glow 2s ease-in-out infinite;
+            background: conic-gradient(transparent 0deg, #0093E9 180deg, #80D0C7 360deg);
+            mask: radial-gradient(#fff 55%, transparent 0);
+            -webkit-mask: radial-gradient(#fff 55%, transparent 0);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Particle background effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles"></div>
+    <div class="presentation-container">
+        <div class="header">
+            <h1>{{ presentation.title }}</h1>
+            <p>Get ready to control your presentation with hand gestures</p>
+        </div>
+
+        <div class="gesture-info">
+            <h2>Available Gestures</h2>
+            <div class="gesture-grid">
+                <div class="gesture-item">
+                    <i class="fas fa-hand-point-left"></i>
+                    <h3>Previous Slide</h3>
+                    <p>Raise thumb on left hand</p>
+                </div>
+                <div class="gesture-item">
+                    <i class="fas fa-hand-point-right"></i>
+                    <h3>Next Slide</h3>
+                    <p>Raise pinky on right hand</p>
+                </div>
+                <div class="gesture-item">
+                    <i class="fas fa-mouse-pointer"></i>
+                    <h3>Show Pointer</h3>
+                    <p>Raise index and middle fingers</p>
+                </div>
+                <div class="gesture-item">
+                    <i class="fas fa-pen"></i>
+                    <h3>Draw</h3>
+                    <p>Raise index finger only</p>
+                </div>
+                <div class="gesture-item">
+                    <i class="fas fa-eraser"></i>
+                    <h3>Erase</h3>
+                    <p>Raise three fingers</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="{% url 'run_gesture_presentation' presentation.pk %}" class="start-btn" id="start-btn">
+            <i class="fas fa-play"></i>
+            Start Presentation
+        </a>
+        <br>
+        <a href="{% url 'presentation_list' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Presentations
+        </a>
+    </div>
+
+    <div class="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script>
+        // Get the start button element
+        const startBtn = document.getElementById('start-btn');
+        
+        // Show loading animation and handle presentation start
+        startBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show loading animation
+            const loading = document.querySelector('.loading');
+            loading.style.display = 'flex';
+            loading.style.opacity = '1';
+            
+            // Get the presentation URL from the button's href
+            const presentationUrl = this.getAttribute('href');
+            
+            // Navigate to the presentation after a short delay
+            setTimeout(() => {
+                window.location.href = presentationUrl;
+            }, 500);
+        });
+
+        // Add animation delay to gesture items
+        const gestureItems = document.querySelectorAll('.gesture-item');
+        
+        gestureItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.2}s`;
+            item.style.setProperty('--delay', index);
+            
+            // Add tilt effect
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                item.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+            });
+        });
+
+        // Particle background effect
+        function createParticles() {
+            const particles = document.querySelector('.particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random particle properties
+                const size = Math.random() * 5 + 2;
+                const startPos = Math.random() * 100;
+                const speed = Math.random() * 2 + 1;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${startPos}%`;
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                
+                // Animation
+                particle.style.animation = `
+                    float ${speed}s ease-in infinite ${delay}s,
+                    fadeInOut ${speed}s ease-in infinite ${delay}s
+                `;
+                
+                particles.appendChild(particle);
+            }
+        }
+
+        // Initialize particles
+        createParticles();
+
+        // Add smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
